@@ -2,6 +2,7 @@
 [build]
   command = "npm run build"
   publish = "dist"
+  SECRETS_SCAN_OMIT_KEYS = "VITE_API_BASE_URL,VITE_BARIKOI_API_KEY,VITE_GOOGLE_CLIENT_ID"
 
 [[redirects]]
   from = "/*"
