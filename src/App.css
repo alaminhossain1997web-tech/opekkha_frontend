@@ -1,0 +1,21 @@
+.field-label { display: block; font-size: .875rem; font-weight: 700; color: #1c2333; }
+.field-input { display: block; width: 100%; margin-top: .5rem; border: 1px solid #d7dbe1; border-radius: .75rem; background: #fff; padding: .8rem 1rem; color: #1c2333; outline: none; }
+.field-input { min-width: 0; }
+.field-input:focus { border-color: #ff7f11; box-shadow: 0 0 0 3px rgb(255 127 17 / 15%); }
+.field-input:disabled { cursor: not-allowed; background: #f4f5f6; }
+.primary-button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 0; border-radius: .85rem; background: #ff7f11; padding: .9rem 1.25rem; color: white; font-weight: 800; transition: background .15s ease; }
+.primary-button:hover:not(:disabled) { background: #e96d00; }
+.primary-button:disabled { cursor: not-allowed; opacity: .55; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+html { overflow-x: clip; }
+img { max-width: 100%; }
+@media (max-width: 360px) {
+  .field-input { padding-right: .75rem; padding-left: .75rem; }
+  .primary-button { padding-right: 1rem; padding-left: 1rem; }
+}
+
+@media (max-width: 374px) {
+  .auth-card { padding: 1.25rem; border-radius: 1.25rem; }
+}
