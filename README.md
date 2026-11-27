@@ -28,6 +28,7 @@ Opekkha হলো বাস যাত্রার তথ্য খোঁজা, 
 
 - API request `src/services/api.js`-এর Redux Toolkit Query service দিয়ে পাঠানো হয়।
 - Login response-এর `accessToken` Redux auth state ও `opekkha_access_token` local storage-এ একসঙ্গে রাখা হয়। Logout/session clear-এ দুটোই পরিষ্কার হয়।
+- Google Identity Services দিয়ে Google Sign-In; Google ID token backend-এর `POST /auth/google` endpoint-এ পাঠানো হয়।
 - Request-এ Bearer token-এর পাশাপাশি `credentials: "include"` থাকে। Bearer token-সহ request 401 পেলে cookie authentication দিয়ে সর্বোচ্চ একবার retry হয়; অন্য error retry হয় না।
 - App load-এ `/auth/me` দিয়ে session restore করা হয়। Admin ও passenger route role অনুযায়ী guard করা।
 - API error-এর জন্য সাধারণ feedback দেখানো হয়; RTK Query cache tag-এর মাধ্যমে সংশ্লিষ্ট data refresh হয়।
@@ -53,6 +54,7 @@ Project root-এ `.env` ফাইল তৈরি করে `.env.example` অ�
 
 ```env
 VITE_API_BASE_URL=http://localhost:8000/api/v1
+VITE_GOOGLE_CLIENT_ID=your_google_oauth_web_client_id
 VITE_BARIKOI_API_KEY=your_barikoi_api_key
 ```
 
@@ -62,7 +64,7 @@ VITE_BARIKOI_API_KEY=your_barikoi_api_key
 npm run dev
 ```
 
-সাধারণত Vite terminal-এ local URL দেখায়। API base URL-এ চলমান backend প্রয়োজন; map দেখানোর জন্য বৈধ Barikoi API key-ও প্রয়োজন। `.env`-এর `VITE_` মান browser bundle-এ প্রকাশিত হয়, তাই এখানে secret server key রাখা যাবে না।
+সাধারণত Vite terminal-এ local URL দেখায়। API base URL-এ চলমান backend প্রয়োজন; Google Sign-In-এর জন্য Google Cloud web OAuth Client ID এবং backend-এ configured একই `GOOGLE_CLIENT_ID` লাগবে; map দেখানোর জন্য বৈধ Barikoi API key-ও প্রয়োজন। `.env`-এর `VITE_` মান browser bundle-এ প্রকাশিত হয়, তাই এখানে Google Client Secret বা অন্য server secret রাখা যাবে না।
 
 ## Scripts
 

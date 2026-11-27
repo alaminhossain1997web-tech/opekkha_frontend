@@ -38,6 +38,9 @@ export const api = createApi({
     login: build.mutation({
       query: (body) => ({ url: "/auth/login", method: "POST", body }),
     }),
+    googleLogin: build.mutation({
+      query: (idToken) => ({ url: "/auth/google", method: "POST", body: { idToken } }),
+    }),
     logout: build.mutation({
       query: () => ({ url: "/auth/logout", method: "POST" }),
     }),
@@ -325,6 +328,7 @@ export const {
   useSendOtpMutation,
   useVerifyOtpMutation,
   useLoginMutation,
+  useGoogleLoginMutation,
   useLogoutMutation,
   useMeQuery,
   useLazyAutocompleteQuery,
